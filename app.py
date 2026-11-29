@@ -16,7 +16,11 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 import numpy as np
 import streamlit as st
 
+# ruff: noqa: E402  (die Hilfsimporte stehen absichtlich hinter dem ersten Aufruf von modul_frisch)
 import modul_frisch
+
+modul_frisch.aktualisieren(__file__)      # vor den Hilfsimporten: nach einem Update neu laden, bevor einzelne Namen importiert werden
+
 import znz_constants as C
 import znz_cost as K
 import znz_evaluation as V
@@ -31,7 +35,7 @@ import znz_texts as TX
 import znz_train as T
 import znz_visualization as VIS
 
-modul_frisch.aktualisieren(__file__)
+modul_frisch.aktualisieren(__file__)      # zweiter Aufruf: Stand der eben erst geladenen Hilfsmodule merken
 
 st.set_page_config(page_title="Ein Netz baut eine Tour (Zeigernetz) – Sebastian Hanisch", layout="wide")
 
